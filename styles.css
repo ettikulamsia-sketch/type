@@ -1,0 +1,328 @@
+{
+box-sizing: border-box;
+}
+
+body {
+font-family: 'Inter', sans-serif;
+transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.font-mono-typing {
+font-family: 'JetBrains Mono', monospace;
+font-variant-ligatures: none;
+}
+
+@keyframes caretPulse {
+0%, 100% {
+opacity: 1;
+}
+50% {
+opacity: 0.25;
+}
+}
+
+.caret-active {
+animation: caretPulse 1s infinite ease-in-out;
+}
+
+@keyframes popIn {
+0% {
+transform: scale(0.92) translateY(8px);
+opacity: 0;
+}
+100% {
+transform: scale(1) translateY(0);
+opacity: 1;
+}
+}
+
+.animate-pop {
+animation: popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 2-Second Splash Screen: Logo from Right, Name from Left */
+@keyframes splashLogoFromRight {
+0% {
+opacity: 0;
+transform: translateX(95px) scale(0.92);
+}
+22%, 78% {
+opacity: 1;
+transform: translateX(0) scale(1);
+}
+100% {
+opacity: 0;
+transform: translateX(25px) scale(0.97);
+}
+}
+
+@keyframes splashNameFromLeft {
+0% {
+opacity: 0;
+transform: translateX(-95px) scale(0.92);
+}
+22%, 78% {
+opacity: 1;
+transform: translateX(0) scale(1);
+}
+100% {
+opacity: 0;
+transform: translateX(-25px) scale(0.97);
+}
+}
+
+@keyframes splashFadeOut {
+0%, 82% {
+opacity: 1;
+visibility: visible;
+}
+100% {
+opacity: 0;
+visibility: hidden;
+}
+}
+
+.splash-overlay {
+animation: splashFadeOut 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.splash-logo-slide-right {
+animation: splashLogoFromRight 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.splash-name-slide-left {
+animation: splashNameFromLeft 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Character States — Oversized & Crisp */
+.char-span {
+position: relative;
+border-radius: 5px;
+padding: 0 1px;
+transition: color 0.06s ease, background-color 0.06s ease;
+}
+
+.char-correct {
+color: #059669;
+}
+
+.dark .char-correct {
+color: #34d399;
+}
+
+.char-incorrect {
+color: #dc2626;
+background-color: rgba(239, 68, 68, 0.2);
+text-decoration: underline;
+text-decoration-color: #ef4444;
+text-underline-offset: 6px;
+}
+
+.dark .char-incorrect {
+color: #f87171;
+background-color: rgba(248, 113, 113, 0.24);
+}
+
+.char-incorrect-space {
+background-color: rgba(239, 68, 68, 0.4);
+border-bottom: 3px solid #ef4444;
+}
+
+.char-current {
+background-color: rgba(14, 165, 233, 0.22);
+border-bottom: 3.5px solid #0284c7;
+color: #0f172a;
+}
+
+.dark .char-current {
+background-color: rgba(56, 189, 248, 0.26);
+border-bottom: 3.5px solid #38bdf8;
+color: #ffffff;
+}
+
+/* Finger Color Coding for Beginner Learning */
+.finger-pinky {
+border-bottom-color: #ec4899 !important;
+}
+
+.finger-ring {
+border-bottom-color: #f59e0b !important;
+}
+
+.finger-middle {
+border-bottom-color: #10b981 !important;
+}
+
+.finger-index {
+border-bottom-color: #0ea5e9 !important;
+}
+
+.finger-thumb {
+border-bottom-color: #8b5cf6 !important;
+}
+
+/* Virtual Keyboard Keycaps */
+.keycap {
+user-select: none;
+border-bottom-width: 3px;
+transition: transform 0.06s ease, background-color 0.1s ease, border-color 0.1s ease, box-shadow 0.1s ease;
+}
+
+.keycap-next {
+border-color: #0284c7 !important;
+background-color: #0ea5e9 !important;
+color: #ffffff !important;
+transform: translateY(-2px);
+box-shadow: 0 6px 18px rgba(14, 165, 233, 0.42);
+}
+
+.dark .keycap-next {
+border-color: #38bdf8 !important;
+background-color: #0284c7 !important;
+color: #ffffff !important;
+box-shadow: 0 0 20px rgba(56, 189, 248, 0.55);
+}
+
+.keycap-flash-ok {
+transform: translateY(2px) scale(0.96);
+background-color: #10b981 !important;
+border-color: #059669 !important;
+color: #ffffff !important;
+}
+
+.keycap-flash-err {
+transform: translateY(2px) scale(0.96);
+background-color: #ef4444 !important;
+border-color: #dc2626 !important;
+color: #ffffff !important;
+}
+
+/* Game-Model Animations & Arena FX */
+@keyframes floatSlow {
+0%, 100% {
+transform: translateY(0px);
+}
+50% {
+transform: translateY(-6px);
+}
+}
+
+.animate-float {
+animation: floatSlow 2.6s ease-in-out infinite;
+}
+
+@keyframes shakeArena {
+0%, 100% {
+transform: translateX(0);
+}
+20% {
+transform: translateX(-7px);
+}
+40% {
+transform: translateX(7px);
+}
+60% {
+transform: translateX(-5px);
+}
+80% {
+transform: translateX(5px);
+}
+}
+
+.arena-shake {
+animation: shakeArena 0.26s ease-in-out;
+}
+
+.combo-fire-glow {
+box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.45), 0 14px 36px -8px rgba(249, 115, 22, 0.35);
+}
+
+.game-btn-3d {
+border-bottom-width: 4px;
+transition: transform 0.08s ease, border-bottom-width 0.08s ease, filter 0.15s ease;
+}
+
+.game-btn-3d:active:not(:disabled) {
+transform: translateY(2px);
+border-bottom-width: 1px;
+}
+
+/* Reference Tile Grid Lesson Cards */
+.ed-tile {
+position: relative;
+border-radius: 10px;
+padding: 12px 14px;
+min-height: 126px;
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+text-align: left;
+transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+}
+
+.ed-tile-active {
+background: #ffffff;
+border: 2px solid #1e293b;
+box-shadow: 0 8px 22px rgba(15, 23, 42, 0.12);
+}
+
+.dark .ed-tile-active {
+background: #0f172a;
+border: 2px solid #38bdf8;
+}
+
+.ed-tile-unlocked {
+background: rgba(255, 255, 255, 0.92);
+border: 1px solid #cbd5e1;
+box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+}
+
+.dark .ed-tile-unlocked {
+background: rgba(15, 23, 42, 0.85);
+border: 1px solid #334155;
+}
+
+.ed-tile-locked {
+background: rgba(241, 245, 249, 0.65);
+border: 1px solid #e2e8f0;
+opacity: 0.72;
+cursor: not-allowed;
+}
+
+.dark .ed-tile-locked {
+background: rgba(15, 23, 42, 0.45);
+border: 1px solid #1e293b;
+opacity: 0.55;
+cursor: not-allowed;
+}
+
+.get-started-tag {
+display: inline-block;
+background: #1e293b;
+color: #ffffff;
+font-weight: 700;
+font-size: 0.8rem;
+padding: 6px 14px;
+border-radius: 6px;
+position: relative;
+margin-bottom: 10px;
+}
+
+.get-started-tag::after {
+content: "";
+position: absolute;
+left: 22px;
+bottom: -6px;
+border-width: 6px 6px 0 6px;
+border-style: solid;
+border-color: #1e293b transparent transparent transparent;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+display: none;
+}
+
+.no-scrollbar {
+-ms-overflow-style: none;
+scrollbar-width: none;
+}
